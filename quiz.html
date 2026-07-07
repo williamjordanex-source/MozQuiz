@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CultureBot Quiz | EYEKONICs</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+
+body{
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+
+    background:
+
+    linear-gradient(
+
+    135deg,
+
+    #007847,
+
+    #000000,
+
+    #FCD116,
+
+    #CE1126
+
+    );
+
+    color:white;
+
+}
+
+
+
+.container{
+
+    width:90%;
+
+    max-width:700px;
+
+    background:rgba(0,0,0,0.85);
+
+    padding:35px;
+
+    border-radius:25px;
+
+    text-align:center;
+
+    border:3px solid #FCD116;
+
+
+    box-shadow:
+
+    0 0 20px #CE1126,
+
+    0 0 40px #007847;
+
+}
+
+
+
+
+.logo{
+
+    font-size:45px;
+
+    font-weight:bold;
+
+    color:#FCD116;
+
+    text-shadow:3px 3px #CE1126;
+
+}
+
+
+
+h1{
+
+    margin:20px 0;
+
+}
+
+
+
+.intro{
+
+    font-size:18px;
+
+}
+
+
+
+.sponsor{
+
+    margin-top:25px;
+
+    padding:20px;
+
+    border-radius:15px;
+
+
+    background:
+
+    linear-gradient(
+
+    90deg,
+
+    #007847,
+
+    #000,
+
+    #CE1126
+
+    );
+
+
+    border:2px solid #FCD116;
+
+}
+
+
+
+button{
+
+
+    margin-top:30px;
+
+    padding:15px 45px;
+
+    border-radius:30px;
+
+    border:none;
+
+    cursor:pointer;
+
+
+    font-size:22px;
+
+    font-weight:bold;
+
+
+    background:#CE1126;
+
+    color:white;
+
+
+    border:3px solid #FCD116;
+
+
+    transition:.3s;
+
+}
+
+
+
+button:hover{
+
+    background:#007847;
+
+    transform:scale(1.1);
+
+}
+
+
+
+
+.quiz{
+
+    display:none;
+
+}
+
+
+
+#pergunta{
+
+    color:#FCD116;
+
+    margin-bottom:25px;
+
+}
+
+
+
+
+.option{
+
+    background:#007847;
+
+    padding:15px;
+
+    margin:12px;
+
+    border-radius:12px;
+
+
+    cursor:pointer;
+
+
+    border:2px solid transparent;
+
+
+    transition:.3s;
+
+}
+
+
+
+.option:hover{
+
+    background:#FCD116;
+
+    color:black;
+
+    border-color:#CE1126;
+
+}
+
+
+
+
+.pontos{
+
+    margin-top:20px;
+
+    font-size:22px;
+
+}
+
+
+
+#resultado{
+
+    margin-top:20px;
+
+    color:#FCD116;
+
+}
+
+
+
+
+footer{
+
+    margin-top:30px;
+
+    font-size:14px;
+
+    opacity:.8;
+
+}
+
+
+
+</style>
+
+
+</head>
+
+
+
+<body>
+
+
+<div class="container">
+
+
+
+<div id="inicio">
+
+
+<div class="logo">
+
+EYEKONICs
+
+</div>
+
+
+<h1>
+🤖 CultureBot Quiz 🇲🇿
+</h1>
+
+
+<p class="intro">
+
+Uma viagem pela história, cultura e identidade de Moçambique.
+
+</p>
+
+
+
+<div class="sponsor">
+
+
+<h3>Criadores</h3>
+
+<b>EYEKONICs</b>
+
+
+<br><br>
+
+
+<h3>Patrocinadores</h3>
+
+<b>WRO | Osuwela</b>
+
+
+</div>
+
+
+
+<button onclick="iniciar()">
+
+▶ PLAY
+
+</button>
+
+
+</div>
+
+
+
+
+
+<div class="quiz" id="quiz">
+
+
+<h2 id="pergunta"></h2>
+
+
+<div id="opcoes"></div>
+
+
+
+<div class="pontos">
+
+Pontuação:
+<span id="pontos">
+
+0
+
+</span>
+
+</div>
+
+
+</div>
+
+
+
+
+
+<div id="resultado"></div>
+
+
+
+<footer>
+
+CultureBot - Tecnologia e Cultura Moçambicana © 2026
+
+</footer>
+
+
+
+</div>
+
+
+
+
+<script>
+
+
+const perguntas=[
+
+
+{
+
+pergunta:"Qual é a data da Independência de Moçambique?",
+
+opcoes:[
+
+"25 de Junho de 1975",
+
+"7 de Abril de 1992",
+
+"3 de Fevereiro de 1980",
+
+"4 de Outubro de 2000"
+
+],
+
+correta:0
+
+},
+
+
+
+{
+
+pergunta:"O que se comemora no dia 3 de Fevereiro?",
+
+opcoes:[
+
+"Dia da Paz",
+
+"Dia dos Heróis Moçambicanos",
+
+"Dia da Mulher",
+
+"Dia da Cultura"
+
+],
+
+correta:1
+
+},
+
+
+
+{
+
+pergunta:"O que é o Mapiko?",
+
+opcoes:[
+
+"Uma comida tradicional",
+
+"Uma dança tradicional Maconde",
+
+"Uma língua nacional",
+
+"Uma cidade"
+
+],
+
+correta:1
+
+},
+
+
+
+{
+
+pergunta:"Onde vivem principalmente os Macondes?",
+
+opcoes:[
+
+"Maputo",
+
+"Sofala",
+
+"Cabo Delgado",
+
+"Manica"
+
+],
+
+correta:2
+
+},
+
+
+
+{
+
+pergunta:"Quem foi Samora Machel?",
+
+opcoes:[
+
+"Um músico",
+
+"Primeiro Presidente de Moçambique independente",
+
+"Um atleta",
+
+"Um escritor"
+
+],
+
+correta:1
+
+},
+
+
+
+{
+
+pergunta:"Qual instrumento pertence à cultura Chope?",
+
+opcoes:[
+
+"Timbila",
+
+"Violino",
+
+"Flauta europeia",
+
+"Guitarra"
+
+],
+
+correta:0
+
+},
+
+
+
+{
+
+pergunta:"O que representa a Capulana?",
+
+opcoes:[
+
+"Identidade cultural moçambicana",
+
+"Uma arma",
+
+"Um edifício",
+
+"Uma moeda"
+
+],
+
+correta:0
+
+},
+
+
+
+{
+
+pergunta:"O que acontece no dia 4 de Outubro?",
+
+opcoes:[
+
+"Dia da Paz e Reconciliação Nacional",
+
+"Dia da Independência",
+
+"Dia dos Heróis",
+
+"Dia da Juventude"
+
+],
+
+correta:0
+
+},
+
+
+
+{
+
+pergunta:"Qual é a capital de Moçambique?",
+
+opcoes:[
+
+"Beira",
+
+"Nampula",
+
+"Maputo",
+
+"Pemba"
+
+],
+
+correta:2
+
+},
+
+
+
+{
+
+pergunta:"Por que devemos preservar a cultura?",
+
+opcoes:[
+
+"Para apagar o passado",
+
+"Para proteger a identidade e história",
+
+"Para abandonar a tecnologia",
+
+"Para copiar outros países"
+
+],
+
+correta:1
+
+}
+
+
+];
+
+
+
+let indice=0;
+
+let pontos=0;
+
+
+
+
+function iniciar(){
+
+
+document.getElementById("inicio").style.display="none";
+
+
+document.getElementById("quiz").style.display="block";
+
+
+mostrarPergunta();
+
+
+}
+
+
+
+
+function mostrarPergunta(){
+
+
+let q=perguntas[indice];
+
+
+document.getElementById("pergunta").innerHTML=q.pergunta;
+
+
+
+let html="";
+
+
+
+q.opcoes.forEach((opcao,i)=>{
+
+
+html+=`
+
+<div class="option" onclick="responder(${i})">
+
+${opcao}
+
+</div>
+
+`;
+
+});
+
+
+
+document.getElementById("opcoes").innerHTML=html;
+
+
+}
+
+
+
+
+function responder(resposta){
+
+
+if(resposta==perguntas[indice].correta){
+
+pontos++;
+
+document.getElementById("pontos").innerHTML=pontos;
+
+}
+
+
+
+indice++;
+
+
+
+if(indice < perguntas.length){
+
+mostrarPergunta();
+
+}
+
+else{
+
+finalizar();
+
+}
+
+
+}
+
+
+
+
+function finalizar(){
+
+
+document.getElementById("quiz").style.display="none";
+
+
+document.getElementById("resultado").innerHTML=`
+
+<h1>🏆 Resultado</h1>
+
+<p>
+
+Obtiveste ${pontos}/${perguntas.length} pontos!
+
+</p>
+
+
+<p>
+
+Obrigado por conhecer Moçambique 🇲🇿
+
+</p>
+
+
+<button onclick="location.reload()">
+
+Jogar novamente
+
+</button>
+
+`;
+
+}
+
+
+
+</script>
+
+
+
+</body>
+
+</html>
